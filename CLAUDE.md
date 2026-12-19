@@ -16,8 +16,9 @@ Live: https://dotsphere.farazfarid.com · GitHub `farazfarid/dotsphere-site` (ö
 ## Veröffentlichen
 `./scripts/deploy.sh "Nachricht"` committet, pusht und startet den Coolify-Deploy. Danach `curl -sI https://dotsphere.farazfarid.com/`.
 
-## Aufbau der Seite (Stand 23.11.2026)
-- `site/index.html`: ein Hero in voller Höhe (das „o“ in *Dotsphere* ist ein lebendiger Orb), danach „The 48“ (CSS-sticky, vom Skript gescrubbt), Handy-Demo, Raster, Ink, CarPlay-Mockups, Zahlen, Install, FAQ, Credits, Finale.
+## Aufbau der Seite (Stand 19.12.2026, SaaS-Stil nach Gründerregel vom 19.12.2026)
+- `site/index.html`: ein Hero in voller Höhe (das „o“ in *Dotsphere* ist ein lebendiger Orb, Verlauf in den Buchstaben, Glow), danach „The 48“ (CSS-sticky, vom Skript gescrubbt), Features (Icon-Raster), Handy-Demo, Raster, Bento „Built for these moments“ (Beispielszenen mit erfundenem Inhalt, je ein Live-Orb `.b-orb`), Ink, CarPlay-Mockups, Zahlen, Pricing (kostenlos, MIT, eine Karte) mit Vergleich Dotsphere/thinking-orbs, How it works (3 Schritte) + Install, FAQ, Credits, Finale.
+- SEO: JSON-LD mit WebSite, WebPage, SoftwareApplication (Offer 0 EUR), BreadcrumbList, Person, SoftwareSourceCode, FAQPage (FAQ im HTML und im JSON-LD gleich halten). Seite nur Englisch (hreflang en + x-default).
 - `assets/js/experience.js`: Bewegung (GSAP, Lenis als einzige Smooth-Scroll-Engine, Wort-für-Wort-Reveals, Punktfeld). Bei `prefers-reduced-motion` ohne Scroll-Engine und ohne Scrub, mit statischen Endzuständen.
 - `assets/js/app.js`: Handy-Mockup und Raster. `orbs.js` (Canvas-Schleife), `data.js` (Texte), `dotsphere.js` + `modes2.js` (Engine), `boot.js` (setzt `js`, `rm`, `ui` vor dem ersten Bild).
 - Schriften (Geist, Geist Mono, Instrument Serif) und GSAP/Lenis liegen selbst gehostet unter `assets/`, nichts kommt von Dritten.

@@ -294,6 +294,13 @@ function beyond() {
   mk('#car-orb', 190, 'connecting', { speed: 2, dots: 2.2, dotSize: 1.2, opts: { thr: 0.52, lineW: 1.9 } });
   mk('#pill-orb', 28, 'searching', { speed: 1.4 });
   mk('#widget-orb', 76, 'charging');
+  // bento: sample use cases, each a different live state
+  for (const cv of $$('.b-orb')) {
+    const size = Number(cv.dataset.size) || 64;
+    const palette = cv.dataset.tint ? { kind: 'tint', color: hexToRgb(cv.dataset.tint) } : cv.dataset.state === 'typing' ? blue : { kind: 'mono' };
+    const orb = new OrbCanvas(cv, size);
+    orb.set(makeStyle({ state: cv.dataset.state, size, palette }), true);
+  }
 }
 
 /* ------------------------------------------------------------------ reveals */
@@ -314,7 +321,7 @@ function splitHeadings() {
 }
 
 function reveals() {
-  const groups = ['.sub', '.steps li', '.grid', '.triptych figure', '.mock', '.install > div', '.faq details', '.credits p', '.finale .hero-actions', '.made', '.stats > div'];
+  const groups = ['.sub', '.steps li', '.feat', '.bcard', '.howto li', '.price', '.table-wrap', '.compare-h', '.grid', '.triptych figure', '.mock', '.install > div', '.faq details', '.credits p', '.finale .hero-actions', '.made', '.stats > div'];
   for (const sel of groups) {
     for (const el of $$(sel)) {
       gsap.from(el, { opacity: 0, y: 32, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
